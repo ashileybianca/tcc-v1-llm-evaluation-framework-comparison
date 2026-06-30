@@ -1,0 +1,19 @@
+dataset:
+  path: dataset/squad.csv
+  limit: 30 # number of samples to process
+
+ollama_model: llama3.2:3b
+
+ollama:
+  host: http://localhost:11434
+  generation_keep_alive: 0
+  evaluation_keep_alive: 0
+  unload_generation_before_evaluation: true
+  unload_judge_after_evaluation: true
+
+output_path: outputs
+
+evaluators:
+  judge_model: qwen2.5:7b # Ollama model used as the judge for evaluation metrics
+  embeddings_model: BAAI/bge-base-en-v1.5  # local embeddings for Ragas, without relying on Ollama's /api/embeddings endpoint
+  embeddings_device: cpu  # cpu or cuda
